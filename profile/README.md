@@ -1,6 +1,6 @@
 # Lausnabanki stafrænnar heilsu
 Tækniteymi stafrænnar heilsu (SH) heldur úti þessum lausnarbanka. Þessi banki inniheldur lausnir sem lýsa einni mögulegri útfærslu á þeim reglum og viðmiðum sem handbækur og stefnur stafrænnar heilsu lýsa.
-Hægt er að sækja nýjustu útgáfu af handbókum SH hér [https://island.is/s/stafraen-heilsa/utgefid-efni](https://island.is/s/stafraen-heilsa/utgefid-efni)
+Hægt er að sækja nýjustu útgáfu af handbókum SH hér [https://island.is/s/stafraen-heilsa/stefnur](https://island.is/s/stafraen-heilsa/stefnur)
 
 # Efni lausnabankans
 | Safn | Hvað það sýnir | Byggt á sniðmáti |
@@ -8,6 +8,8 @@ Hægt er að sækja nýjustu útgáfu af handbókum SH hér [https://island.is/s
 | [dotnet-backend-reference](https://github.com/Stafraen-Heilsa-Samples/dotnet-backend-reference) | Bakendaþjónusta í .NET (FastEndpoints, Dapper, handskrifaðar SQL skriftur) | `template-repo-dotnet-backend` |
 | [dotnet-frontend-reference](https://github.com/Stafraen-Heilsa-Samples/dotnet-frontend-reference) | Framendi í ASP.NET Razor Pages + HTMX (Leið A í þróunarhandbók) | `template-repo-dotnet-frontend` |
 | [dotnet-nuget-reference](https://github.com/Stafraen-Heilsa-Samples/dotnet-nuget-reference) | NuGet pakki, útgáfunúmer og útgáfuferli | `template-repo-dotnet-nugetlibrary` |
+| [react-frontend-reference](https://github.com/Stafraen-Heilsa-Samples/react-frontend-reference) | Framendi í React og TypeScript (Leið B í þróunarhandbók) | `template-repo-react-frontend` |
+| [pipeline-reference](https://github.com/Stafraen-Heilsa-Samples/pipeline-reference) | Hvaða sjálfvirku athuganir kóðaskil (pull request) þurfa að standast: nafnareglur greina, bygging, prófanir, kóðaþekja | |
 | [gervigreind](https://github.com/Stafraen-Heilsa-Samples/gervigreind) | Skipanir (prompts) sem notaðar eru við sjálfvirka gæðarýni á kóðaskilum verksala | |
 
 Útgáfunúmer pakka (dependencies) í lausnunum eru til viðmiðunar. Þau sýna hvaða pakkar eru notaðir, ekki hvaða útgáfur á að festa. Lausnir sem skilað er til SH skulu ávallt nota útgáfur sem innihalda nýjustu öryggisuppfærslur.
