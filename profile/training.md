@@ -1,253 +1,107 @@
-# 12-Week Training Schedule for Frontend Developers Transitioning to Microsoft .NET Stack
+# 12-Week Training Schedule for Developers New to the Stafræn Heilsa .NET Stack
 
-A comprehensive plan integrating **ASP.NET Core MVC**, **Blazor**, **Dapper**, and **React/Next.js interoperability**, designed for teams moving from JavaScript/React to the Microsoft stack.
+A plan for developers moving from a JavaScript/React background to the stack described in the Stafræn Heilsa (SH) handbooks and technology policy. The handbooks are authoritative; this schedule only orders the material. Latest editions: <https://island.is/s/stafraen-heilsa/utgefid-efni>
 
+The stack in one paragraph: back ends are ASP.NET services using the REPR pattern with FastEndpoints, Dapper and hand-written SQL scripts (no ORM, no migration frameworks). Front ends are either ASP.NET Razor Pages with HTMX (Leið A) or React hosted inside ASP.NET (Leið B). Authentication comes from the shared SH libraries; projects do not implement their own. Services ship as containers to Kubernetes through Argo CD.
 
-<!-- vscode-markdown-toc -->
-* [Phase 1: Core Foundations (Weeks 1–3)](#Phase1:CoreFoundationsWeeks13)
-	* 1.1. [Week 1: C# & SQL Fundamentals](#Week1:CSQLFundamentals)
-	* 1.2. [Week 2: ASP.NET Core MVC with Dapper](#Week2:ASP.NETCoreMVCwithDapper)
-	* 1.3. [Week 3: Advanced Dapper & Hybrid Apps](#Week3:AdvancedDapperHybridApps)
-* [Phase 2: Modern Frontend & Real-Time (Weeks 4–6)](#Phase2:ModernFrontendReal-TimeWeeks46)
-	* 2.1. [Week 4: Blazor Fundamentals](#Week4:BlazorFundamentals)
-	* 2.2. [Week 5: Real-Time with SignalR](#Week5:Real-TimewithSignalR)
-	* 2.3. [Week 6: Advanced MVC & Blazor Patterns](#Week6:AdvancedMVCBlazorPatterns)
-* [Phase 3: Full-Stack & DevOps (Weeks 7–9)](#Phase3:Full-StackDevOpsWeeks79)
-	* 3.1. [Week 7: Testing Strategies](#Week7:TestingStrategies)
-	* 3.2. [Week 8: DevOps & Cloud Deployment](#Week8:DevOpsCloudDeployment)
-	* 3.3. [Week 9: Security & Optimization](#Week9:SecurityOptimization)
-* [Phase 4: Capstone Project (Weeks 10–12)](#Phase4:CapstoneProjectWeeks1012)
-* [Weekly Breakdown with Key Comparisons](#WeeklyBreakdownwithKeyComparisons)
----
-Revised Training Schedule with MVC Focus
-* [Phase 1: Core C# & MVC Fundamentals (Weeks 1–4)](#Phase1:CoreCMVCFundamentalsWeeks14)
-    * 1.1. [Week 1: C# Fundamentals with MVC Mindset](#Week1:CFundamentalswithMVCMindset)
-    * 1.2. [Week 2: ASP.NET Core MVC Deep Dive](#Week2:ASP.NETCoreMVCDeepDive)
-    * 1.3. [Week 3: MVC Advanced Patterns](#Week3:MVCAdvancedPatterns)
-    * 1.4. [Week 4: Integrating React with ASP.NET MVC](#Week4:IntegratingReactwithASP.NETMVC)
-* [Key Tips for Success](#KeyTipsforSuccess)
+Reference repositories used throughout:
 
-<!-- vscode-markdown-toc-config
-	numbering=true
-	autoSave=true
-	/vscode-markdown-toc-config -->
-<!-- /vscode-markdown-toc -->
+| Repository | Use it for |
+|---|---|
+| `dotnet-backend-reference` | Weeks 2–5 |
+| `dotnet-frontend-reference` | Weeks 6–8 |
+| `dotnet-nuget-reference` | Week 9 |
+| `gervigreind` | Weeks 10–12 (review criteria) |
 
 ---
 
-## Phase 1: Core Foundations (Weeks 1–3)
-**Goal**: Master C#, SQL, ASP.NET MVC, and Dapper basics.
+## Phase 1: C# and the back end (Weeks 1–5)
 
-### Week 1: C# & SQL Fundamentals
-- **C# Syntax**: Types, LINQ, async/await, classes.
-- **SQL Basics**: Joins, subqueries, parameterized queries.
-- **Dapper Introduction**: Compare to EF Core and Node.js ORMs (Knex.js).
-- **Hands-On**:
-  - Build a console app with Dapper for SQL Server CRUD operations.
-  - Convert React data-fetching logic (Axios) to C#/Dapper.
-- **Resources**:
-  - **Books**:
-    - [C# in Depth, 4th Ed.](https://www.manning.com/books/c-sharp-in-depth-fourth-edition) (Jon Skeet)
-    - [The Art of SQL](https://www.amazon.com/Art-SQL-Stephane-Faroult/dp/0596008945) (Stephane Faroult)
-  - **Courses/Tutorials**:
-    - [Microsoft Learn: C# for Beginners](https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/)
-    - [Dapper Tutorial](https://dapper-tutorial.net/)
-    - [SQLBolt](https://sqlbolt.com/)
-  - **Tools**:
-    - [VS Code C# Extension](https://code.visualstudio.com/docs/languages/csharp)
-    - [SQL Server Express](https://www.microsoft.com/en-us/sql-server/sql-server-downloads)
+### Week 1: C# for JavaScript developers
+- Types, nullability, records, pattern matching, LINQ, `async`/`await`.
+- Solution and project layout; `Directory.Build.props`; analyzers treated as errors.
+- Exercise: clone `dotnet-backend-reference`, build it, run the unit tests.
 
-### Week 2: ASP.NET Core MVC with Dapper
-- **MVC Architecture**: Controllers, Views, ViewModels.
-- **Dapper Integration**: `IDbConnection`, dependency injection.
-- **Razor Syntax**: Compare to JSX/React components.
-- **Project**:
-  - Build an MVC blog with Dapper (CRUD, pagination, SQL queries).
-- **Resources**:
-  - **Books**:
-    - [Pro ASP.NET Core MVC](https://www.apress.com/gp/book/9781484279410) (Adam Freeman)
-  - **Courses**:
-    - [Pluralsight: ASP.NET Core MVC](https://www.pluralsight.com/paths/aspnet-core-mvc)
-    - [Microsoft Learn: Build Web Apps with ASP.NET Core MVC](https://learn.microsoft.com/en-us/training/paths/aspnet-core-web-app/)
-  - **Templates**:
-    - [ASP.NET Core MVC Template](https://docs.microsoft.com/en-us/aspnet/core/mvc/overview)
-    - [Clean Architecture Solution For Razor Pages](https://github.com/neozhu/RazorPageCleanArchitecture)
+### Week 2: Project structure and dependency injection
+- The layered layout used by the templates: `Clients`, `Core`, `Endpoints`, `Managers`, `Repositories`, `DependencyInjection`, `Tests`.
+- The service-registry pattern: each project registers its own services.
+- Configuration and options classes.
+- Exercise: trace one request in the reference from endpoint to repository and back.
 
-### Week 3: Advanced Dapper & Hybrid Apps
-- **SQL Performance**: Batching, caching, stored procedures.
-- **MVC + React Interop**: Host React SPA inside MVC views.
-- **Practice**:
-  - Optimize the blog app with Redis caching.
-  - Add a React admin panel to the MVC app.
-- **Resources**:
-  - **Tools**:
-    - [Redis](https://redis.io/)
-    - [Dapper.Contrib](https://github.com/DapperLib/Dapper.Contrib)
-  - **Tutorials**:
-    - [Hosting React in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/client-side/spa/react)
-  - **GitHub Repos**:
-    - [React + ASP.NET MVC Example](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/client-side/spa/react/sample)
+### Week 3: Endpoints with FastEndpoints (REPR)
+- Request, Endpoint, Response; one class per endpoint.
+- Validation, problem-details error responses, OpenAPI documentation.
+- The standard version and health-check endpoints.
+- Exercise: add a new endpoint with a validator and tests.
 
----
+### Week 4: Data access with Dapper and SQL
+- Hand-written, numbered SQL scripts; roles and grants; no ORM.
+- Repositories, parameterised queries, transactions.
+- Exercise: add a table script and a repository method that uses it.
 
-## Phase 2: Modern Frontend & Real-Time (Weeks 4–6)
-**Goal**: Transition to Blazor, SignalR, and modern MVC patterns.
+### Week 5: Testing and quality gates
+- xUnit and Moq with the shared unit-test framework.
+- Coverage requirements: at least 80% on changed code and 65% overall.
+- StyleCop, the shared ruleset and `.editorconfig`.
+- Exercise: bring a new manager class to the coverage requirement.
 
-### Week 4: Blazor Fundamentals
-- **Blazor Server vs. WebAssembly**: Compare to React/Next.js.
-- **Component Architecture**: Razor components vs. React.
-- **Project**:
-  - Rebuild the MVC blog's UI in Blazor with Dapper data access.
-- **Resources**:
-  - **Books**:
-    - [Blazor in Action](https://www.manning.com/books/blazor-in-action) (Chris Sainty)
-  - **Courses**:
-    - [Microsoft Learn: Blazor Fundamentals](https://learn.microsoft.com/en-us/training/paths/build-web-apps-with-blazor/)
-    - [FreeCodeCamp: Blazor Full Course](https://www.youtube.com/watch?v=4Xzx7Cm9ykg)
-  - **Tools**:
-    - [MudBlazor](https://mudblazor.com/)
+## Phase 2: The front end (Weeks 6–8)
 
-### Week 5: Real-Time with SignalR
-- **SignalR Integration**: Real-time updates in MVC and Blazor.
-- **Comparison**: SignalR vs. Socket.io/WebSockets in React.
-- **Hands-On**:
-  - Add live notifications to the Blazor blog (e.g., comment updates).
-- **Resources**:
-  - **Books**:
-    - [SignalR on .NET 6](https://www.amazon.com/SignalR-NET-6-Building-Applications/dp/180107969X)
-  - **Tutorials**:
-    - [Microsoft Learn: SignalR](https://learn.microsoft.com/en-us/aspnet/core/signalr/introduction)
-    - [Build a Chat App with Blazor + SignalR](https://code-maze.com/blazor-webassembly-signalr-chat/)
+### Week 6: Razor Pages (Leið A)
+- Pages, PageModels, handlers, partials, layouts, tag helpers.
+- Razor class libraries per feature area; shared page components.
+- Localization with resource files.
+- Exercise: add a page with a form and server-side validation to `dotnet-frontend-reference`.
 
-### Week 6: Advanced MVC & Blazor Patterns
-- **Minimal APIs**: Lightweight endpoints for Dapper microservices.
-- **CQRS with MediatR**: Decouple MVC controllers.
-- **Project**:
-  - Refactor the MVC app to use CQRS and Minimal APIs.
-- **Resources**:
-  - **Books**:
-    - [.NET Microservices](https://www.amazon.com/NET-Microservices-Architecture-Containerized-NET/dp/1617297920)
-  - **Tools**:
-    - [MediatR](https://github.com/jbogard/MediatR)
-  - **Tutorials**:
-    - [Minimal APIs Tutorial](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis)
+### Week 7: HTMX
+- Partial updates with `hx-get`/`hx-post`, targets and swaps, out-of-band swaps.
+- Generated constants for partial names and element ids instead of string literals.
+- Central error handling, confirmation dialogs, re-authentication.
+- Exercise: convert the Week 6 form to update a partial in place.
+
+### Week 8: React inside ASP.NET (Leið B) and accessibility
+- When Leið B applies and where the boundary to the ASP.NET host lies.
+- The SH UI component libraries.
+- Accessibility requirements from the design handbook.
+- Exercise: review an existing page against the accessibility checklist.
+
+## Phase 3: Delivery (Weeks 9–10)
+
+### Week 9: Shared libraries and packaging
+- The SH NuGet libraries (authentication, logging, health checks, HTTP extensions, FastEndpoints helpers).
+- Package versioning and the publish workflow shown in `dotnet-nuget-reference`.
+- Authentication and claims-based authorization through the shared libraries.
+
+### Week 10: Pipeline, containers and operations
+- Branch and pull-request naming rules.
+- The pull-request workflows: automated review, build and test, release.
+- Dockerfile conventions; Helm values; how configuration and secrets reach a service.
+- Logging with Serilog, metrics with Prometheus, health checks.
+- Exercise: read the workflows in a reference repository and list every check a pull request must pass.
+
+## Phase 4: Capstone (Weeks 11–12)
+
+Build a small service and front end from the SH template repositories:
+1. Create both repositories from the templates.
+2. Implement two endpoints, their SQL scripts and a Razor + HTMX page that uses them.
+3. Meet the coverage and analyzer requirements.
+4. Self-review the pull request with the published prompt for the stack in `gervigreind` and resolve every Critical and High finding before asking for review.
 
 ---
 
-## Phase 3: Full-Stack & DevOps (Weeks 7–9)
-**Goal**: Integrate testing, DevOps, and cross-stack workflows.
+## Mapping for React developers
 
-### Week 7: Testing Strategies
-- **Unit Testing**: Mock `IDbConnection` (Dapper) and Blazor components.
-- **Integration Testing**: Playwright for MVC/Blazor/React UIs.
-- **Practice**:
-  - Add tests to the blog app (Dapper repos, controllers, components).
-- **Resources**:
-  - **Books**:
-    - [The Art of Unit Testing, 2nd Ed.](https://www.manning.com/books/the-art-of-unit-testing-second-edition) (Roy Osherove)
-  - **Tools**:
-    - [Playwright](https://playwright.dev/dotnet/)
-    - [Moq](https://github.com/moq/moq)
+| You know | Here it is |
+|---|---|
+| Component | Razor partial or page |
+| `fetch` + state update | HTMX request + server-rendered partial |
+| Express route handler | FastEndpoints endpoint |
+| Prisma / TypeORM | Dapper with hand-written SQL |
+| Jest | xUnit + Moq |
+| i18n JSON files | `.resx` resource files |
+| ESLint | .NET analyzers, StyleCop, `.editorconfig` |
 
-### Week 8: DevOps & Cloud Deployment
-- **CI/CD Pipelines**: GitHub Actions/Azure DevOps.
-- **Database Migrations**: DbUp/FluentMigrator (no EF Core).
-- **Hands-On**:
-  - Dockerize the MVC/Blazor app and deploy to Azure/AWS.
-- **Resources**:
-  - **Courses**:
-    - [Azure DevOps Starter](https://learn.microsoft.com/en-us/azure/devops-project/)
-    - [Docker for .NET Developers](https://docs.docker.com/desktop/windows/)
-  - **Tools**:
-    - [DbUp](https://dbup.readthedocs.io/)
-    - [GitHub Actions](https://github.com/features/actions)
-
-### Week 9: Security & Optimization
-- **Auth with Identity Framework**: Roles, claims, JWT.
-- **SQL Injection Defense**: Advanced Dapper parameterization.
-- **Performance Tuning**: Query profiling, connection pooling.
-- **Resources**:
-  - **Books**:
-    - [OWASP Top 10 for .NET Developers](https://owasp.org/www-project-top-ten/)
-  - **Tutorials**:
-    - [Secure ASP.NET Core with Identity](https://docs.microsoft.com/en-us/aspnet/core/security/)
-
----
-
-## Phase 4: Capstone Project (Weeks 10–12)
-**Goal**: Build a production-grade app using all concepts.
-- **Project Requirements**:
-  - **Backend**: ASP.NET Core MVC with Dapper.
-  - **Frontend**: Blazor + React (optional).
-  - **Real-Time**: SignalR for notifications.
-  - **DevOps**: CI/CD, Docker, cloud deployment.
-- **Example**: Customer support portal with MVC ticket management, Blazor dashboards, and React chat widget.
-- **Resources**:
-  - **Templates**:
-    - [ASP.NET Core MVC + React Template](https://github.com/dotnet/spa-templates)
-  - **Design Patterns**:
-    - [Microsoft Architecture Guides](https://docs.microsoft.com/en-us/dotnet/architecture/)
-
----
-
-## Weekly Breakdown with Key Comparisons
-
-| **Week** | **Focus**               | **React/Next.js Analogy**               | **Key .NET Tools**                  |
-|----------|-------------------------|-----------------------------------------|---------------------------------|
-| 1        | C#, SQL, Dapper         | TypeScript → C#; Knex.js → Dapper       | VS Code, SQL Server, Dapper    |
-| 2        | MVC + Dapper            | Next.js API routes → MVC Controllers    | ASP.NET Core MVC, Razor        |
-| 3        | Hybrid Apps             | React SPA in MVC ≈ Next.js hybrid       | React, MVC Layouts             |
-| 4        | Blazor Components       | React components → Blazor components    | Blazor, MudBlazor              |
-| 5        | SignalR Real-Time       | Socket.io → SignalR                     | ASP.NET Core SignalR           |
-| 6        | CQRS & Minimal APIs     | Redux middleware → MediatR              | MediatR, Minimal APIs          |
-| 7        | Testing                 | Jest → xUnit; Cypress → Playwright      | Moq, Playwright                |
-| 8        | DevOps                  | Vercel → Azure App Service              | Docker, GitHub Actions         |
-| 9        | Security                | NextAuth → Identity Framework           | JWT, Identity                  |
-| 10-12    | Capstone Project        | Full-stack app with modern .NET         | All tools above                |
-
----
-
-## Revised Training Schedule with MVC Focus
-
-### Phase 1: Core C# & MVC Fundamentals (Weeks 1–4)
-**Goal**: Build proficiency in C#, ASP.NET Core MVC, and differences from React/Next.js.
-
-#### Week 1: C# Fundamentals with MVC Mindset
-- **Key Topics**:
-  - C# syntax (vs. TypeScript): Strong typing, LINQ, classes, interfaces.
-  - **MVC Analogy**: Relate React components to MVC's separation of concerns.
-- **Practice**:
-  - Convert a React component's logic to a C# class.
-
-#### Week 2: ASP.NET Core MVC Deep Dive
-- **Topics**:
-  - **MVC Project Structure**: Controllers, Views, Models folders.
-  - **Razor Syntax**: Compare to JSX.
-  - **Tag Helpers**: Reusable UI components (like React, but server-side).
-- **Hands-On**:
-  - Build a multi-page ASP.NET MVC app with CRUD operations.
-
-#### Week 3: MVC Advanced Patterns
-- **Topics**:
-  - **Dependency Injection**: Built-in IoC container (vs. React Context).
-  - **Filters & Middleware**: Custom authorization/action filters.
-- **Practice**:
-  - Add role-based auth using `[Authorize]` attributes.
-
-#### Week 4: Integrating React with ASP.NET MVC
-- **Focus**: Hybrid approaches (MVC for server-rendered views, React for interactive UIs).
-- **Project**:
-  - Build a hybrid app: MVC for landing pages, React for dynamic sections.
-
----
-
-### Key Tips for Success
-1. **Leverage Existing JS Knowledge**:
-   - Map React concepts to Blazor (components, props, state).
-2. **Code Reviews**:
-   - Review C#/ASP.NET code with a focus on idiomatic patterns.
-3. **Open Source Contributions**:
-   - Contribute to .NET OSS projects (e.g., ASP.NET Core repositories).
-
----
-
+## Tips
+- Read the template READMEs first; each folder in a template has one.
+- Copy structure from the reference repositories, not code. Reference code must be reviewed before reuse.
+- Run the published review prompt against your own change before every submission.
