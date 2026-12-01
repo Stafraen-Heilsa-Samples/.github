@@ -6,15 +6,15 @@ Hægt er að sækja nýjustu útgáfu af handbókum SH hér [https://island.is/s
 | Safn | Hvað það sýnir | Byggt á sniðmáti |
 |---|---|---|
 | [dotnet-backend-reference](https://github.com/Stafraen-Heilsa-Samples/dotnet-backend-reference) | Bakendaþjónusta í .NET (FastEndpoints, Dapper, handskrifaðar SQL skriftur) | `template-repo-dotnet-backend` |
-| [dotnet-frontend-reference](https://github.com/Stafraen-Heilsa-Samples/dotnet-frontend-reference) | Framendi í ASP.NET Razor Pages + HTMX (Leið A í þróunarhandbók) | `template-repo-dotnet-frontend` |
+| [dotnet-frontend-reference](https://github.com/Stafraen-Heilsa-Samples/dotnet-frontend-reference) | Framendi í ASP.NET Razor Pages með HTMX (þróunarhandbók, kafli 8.2.1) | `template-repo-dotnet-frontend` |
 | [dotnet-nuget-reference](https://github.com/Stafraen-Heilsa-Samples/dotnet-nuget-reference) | NuGet pakki, útgáfunúmer og útgáfuferli | `template-repo-dotnet-nugetlibrary` |
-| [react-frontend-reference](https://github.com/Stafraen-Heilsa-Samples/react-frontend-reference) | Framendi í React og TypeScript (Leið B í þróunarhandbók) | `template-repo-react-frontend` |
+| [react-frontend-reference](https://github.com/Stafraen-Heilsa-Samples/react-frontend-reference) | Framendi í React og TypeScript (þróunarhandbók, kafli 8.2.2) | `template-repo-react-frontend` |
 | [pipeline-reference](https://github.com/Stafraen-Heilsa-Samples/pipeline-reference) | Hvaða sjálfvirku athuganir kóðaskil (pull request) þurfa að standast: nafnareglur greina, bygging, prófanir, kóðaþekja | |
 | [gervigreind](https://github.com/Stafraen-Heilsa-Samples/gervigreind) | Skipanir (prompts) sem notaðar eru við sjálfvirka gæðarýni á kóðaskilum verksala | |
 
 Útgáfunúmer pakka (dependencies) í lausnunum eru til viðmiðunar. Þau sýna hvaða pakkar eru notaðir, ekki hvaða útgáfur á að festa. Lausnir sem skilað er til SH skulu ávallt nota útgáfur sem innihalda nýjustu öryggisuppfærslur.
 
-Sjá einnig [þjálfunaráætlun fyrir forritara sem eru nýir í tæknistakki SH](training.md).
+Sjá einnig [12 daga þjálfunaráætlun fyrir forritara sem eru nýir í tæknistafla SH](training.md).
 
 # Gæðarýni á kóðaskilum
 Öll kóðaskil (pull requests) fara í gegnum sjálfvirka byggingu og prófanir og eru að auki rýnd af gervigreind samkvæmt handbókum og tæknistefnu SH.
