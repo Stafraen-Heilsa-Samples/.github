@@ -11,7 +11,7 @@
 - **Bakendi:** C# á nýjustu LTS útgáfu .NET og ASP.NET (kafli 5.1). REPR-högun með FastEndpoints fyrir WebAPI (kafli 6.3). Gagnasókn eingöngu með Dapper og handskrifuðu SQL gegn Microsoft SQL Server; Entity Framework og önnur ORM sem breyta skemum eru óheimil (kafli 13B).
 - **Framendi, Leið A (sjálfgefin):** ASP.NET Razor Pages eða MVC með server-side rendering; HTMX heimilt í takmörkuðu hlutverki (kafli 5.2.1).
 - **Framendi, Leið B (viðbótarleið):** léttur React framendi í TypeScript sem er smíðaður **eingöngu með gervigreindarverkfærum**, talar við .NET bakenda-API og keyrir án Node.js í rekstri (kafli 5.2.2). Velja þarf leið í arkitektúrákvörðun (ADR) sem verkkaupi samþykkir áður en þróun hefst.
-- **Afhending:** Docker einingar sem keyra í Kubernetes með GitOps og Argo CD; leyndarmál eru sprautuð inn við keyrslu (kaflar 14.3 til 14.5).
+- **Afhending:** Docker einingar sem keyra í Kubernetes með GitOps og Argo CD; leyndarmál eru gefin kerfum þegar þau eru keyrð upp í umhverfum (kaflar 14.3 til 14.5).
 - **Sameiginlegt:** stöðluð forritunarsöfn verkkaupa (`Directorate.Health.Library.*`) eru skylda þar sem þau eiga við (kafli 7.5 og 15).
 
 ## Viðmiðunarsöfn í lausnabankanum
@@ -117,7 +117,7 @@ Aðgangur að NuGet pakkasafni verkkaupa fæst hjá sérfræðingum eða verkefn
 - Hver PR fer í gegnum sjálfvirkt gæðamat og er hafnað ef eitthvert skref bregst; síðan kóðarýni með yfirferðarskjali. Athugasemd á Critical stigi stöðvar samþykkt og verksali svarar öllum athugasemdum (kaflar 2.1, 3.3, 3.4).
 - PR inniheldur aðeins breytingar sem tengjast verkinu (kafli 7.1).
 - Docker: `Dockerfile` í rót, engin þýðing og engar prófanir í Docker, keyrir ekki sem root, engin leyndarmál í einingu (kafli 14.3).
-- Kubernetes: innviðakóði í `.kube/` fyrir GitOps og Argo CD, stöðuleysi, stillingar úr umhverfisbreytum, leyndarmál sprautuð inn við keyrslu, engar beinar breytingar í cluster (kaflar 14.2, 14.4, 14.5).
+- Kubernetes: innviðakóði í `.kube/` fyrir GitOps og Argo CD, stöðuleysi, stillingar úr umhverfisbreytum, leyndarmál eru gefin kerfum þegar þau eru keyrð upp í umhverfum, engar beinar breytingar í cluster (kaflar 14.2, 14.4, 14.5).
 - Skjölun: `README.md` í rót með tengli í `Docs/INDEX.md`; ADR fyrir veigamiklar ákvarðanir; sequence-rit fyrir kjarnaflæði; skjölun uppfærð í sömu PR og breytingin (kafli 12).
 - Gervigreind: `.agent/` mappa (Agent OS v3.0) sem er uppfærð jafnóðum; mannleg rýni á öllum gervigreindarkóða; upplýst um verkfæri; aldrei raunveruleg heilbrigðis- eða persónugögn í gervigreindarþjónustur (kafli 8A).
 - **Æfing:** Lestu `pipeline-reference/README.md` og `.github/workflows/01-pr-submitted.yml` í einu viðmiðunarsafni og búðu til lista yfir allar athuganir sem PR þarf að standast. Prófaðu þrjú greinanöfn gegn nafnareglunum. Opnaðu svo `gervigreind/README.md` og veldu þá rýniskipun sem á við þinn stafla.
@@ -149,7 +149,7 @@ Smíðaðu litla þjónustu og framenda úr sniðmátum SH (`template-repo-dotne
 | Jest | xUnit + Moq (.NET); Vitest eða Jest + React Testing Library (Leið B) |
 | i18n JSON skrár | `.resx` skrár (Leið A); `src/locales/` (Leið B) |
 | ESLint | Roslyn analyzers, StyleCop og `global.ruleset` (.NET); ESLint airbnb + React viðbætur (Leið B) |
-| `.env` með leyndarmálum | Umhverfisbreytur; leyndarmál sprautuð inn við keyrslu, aldrei í kóða |
+| `.env` með leyndarmálum | Umhverfisbreytur; leyndarmál eru gefin kerfum þegar þau eru keyrð upp í umhverfum, aldrei í kóða |
 
 ## Ráð
 
