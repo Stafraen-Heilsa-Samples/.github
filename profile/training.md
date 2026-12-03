@@ -50,7 +50,7 @@ Aðgangur að NuGet pakkasafni verkkaupa fæst hjá sérfræðingum eða verkefn
 
 ### Dagur 2: Lagskipting, möppuskipan og DI
 - Rótarmöppur (viðauki „Lagskipting og möppuskipan lausna“): `Clients/`, `Core/`, `DependencyInjection/`, `Endpoints/`, `Managers/`, `Repositories/`, `Services/`, `Infrastructure/`, `SQL/`, `Tests/`, `Docs/`, `.kube/`, `.github/`.
-- Hvert lag er sér `.csproj` verkefni; `ProjectReference` vísar aðeins í leyfða átt, svo þýðandinn framfylgir högun. `Managers/` og `Core/` eru aldrei háð `Endpoints/`, `Clients/` eða `Repositories/` (kaflar 9.5.1 og 9.5.6).
+- Hvert lag er sér `.csproj` verkefni; `ProjectReference` vísar aðeins í leyfða átt, svo þýðandinn framfylgir högun. `Core/` er aldrei háð `Endpoints/`, `Clients/` eða `Repositories/`. `Managers/` er aldrei háð `Endpoints/` eða `Clients/`, en sækir gögn í gegnum `Repositories/` (kaflar 9.5.1 og 9.5.6).
 - Namespace endurspegla möppuskipan; IDE0130 er á villustigi (kafli 9.5.6). Nöfn byrja á `Digital.Health.`, `Ministry.Health.` eða `Directorate.Health.` og heiti verkefnis (kafli 10.1.2).
 - ServiceRepository högun fyrir DI: hvert verkefni skráir eigin þjónustur (viðauki „Stöðluð forritunarstöfn verkkaupa“; `.agent/standards/dependency-injection/service-registry.md` í `dotnet-backend-reference`).
 - Engar smáþjónustur (micro/nano-services) án rökstudds samþykkis (kafli 9.2).
