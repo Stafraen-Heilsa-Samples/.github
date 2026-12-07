@@ -3,7 +3,7 @@
 Áætlun fyrir forritara verksala sem koma úr JavaScript/React umhverfi og eru nýir í þeim tæknistafla sem handbækur og tæknistefna Stafrænnar Heilsu (SH) lýsa. Áætlunin gerir ráð fyrir gervigreindarstuddri hugbúnaðarþróun eins og henni er lýst í þróunarhandbók (kafli 11.1): hver dagur er unninn með gervigreindarverkfæri og þú rýnir allt sem það skilar. Handbækurnar eru ávallt ráðandi; þessi áætlun raðar aðeins efninu og vísar á dæmi í lausnabankanum.
 
 - Nýjustu útgáfur handbóka og stefna: <https://island.is/s/stafraen-heilsa/stefnur>
-- Kaflanúmer hér vísa í **Þróunarhandbók, 6. útgáfu (janúar 2027)**, og viðauka hennar. Tilvísanir í hönnunarhandbók eiga við **Hönnunarhandbók, 3. útgáfu**. Ef ný útgáfa er komin út gilda kaflar hennar.
+- Kaflanúmer hér vísa í **Þróunarhandbók, 6. útgáfu (janúar 2027)**, og viðauka hennar. Tilvísanir í Handbók um afhendingu hugbúnaðar eiga við **Handbók um afhendingu hugbúnaðar, 1. útgáfu (janúar 2027)**. Tilvísanir í hönnunarhandbók eiga við **Hönnunarhandbók, 3. útgáfu**. Ef ný útgáfa er komin út gilda kaflar hennar.
 - Útgáfunúmer pakka í viðmiðunarsöfnunum eru til viðmiðunar; lausnir sem skilað er til SH skulu nota útgáfur sem innihalda nýjustu öryggisuppfærslur.
 
 ## Tæknistaflinn í stuttu máli
@@ -25,7 +25,7 @@
 | [pipeline-reference](https://github.com/Stafraen-Heilsa-Samples/pipeline-reference) | 10 til 12 |
 | [gervigreind](https://github.com/Stafraen-Heilsa-Samples/gervigreind) | 10 til 12 (kóðaskil og sjálfsmat) |
 
-Kóði í lausnabankanum er birtur „eins og hann kemur fyrir“. Hann má ekki nota óbreyttan eða órýndan í skil (þróunarhandbók, kafli 1 Fyrirvari). Sérfræðingar SH stofna kóðageymslur verkefna úr sniðmátum SH; viðmiðunarsöfnin eru ekki grunnur nýrra verkefna (kaflar 4.2 og 4.5).
+Kóði í lausnabankanum er birtur „eins og hann kemur fyrir“. Hann má ekki nota óbreyttan eða órýndan í skil (þróunarhandbók, kafli 1 Fyrirvari). Sérfræðingar SH stofna kóðageymslur verkefna úr sniðmátum SH; viðmiðunarsöfnin eru ekki grunnur nýrra verkefna (kafli 4.2; Handbók um afhendingu hugbúnaðar, kafli 6.1).
 
 Aðgangur að NuGet pakkasafni verkkaupa fæst hjá sérfræðingum eða verkefnastjórum SH (viðauki „Stöðluð forritunarstöfn verkkaupa“). Án hans byggja .NET söfnin ekki.
 
@@ -43,9 +43,9 @@ Aðgangur að NuGet pakkasafni verkkaupa fæst hjá sérfræðingum eða verkefn
 ### Dagur 1: C#, gæðastillingar og kóðageymslur
 - Týpur, nullability, `record`, pattern matching, LINQ, `async`/`await`.
 - Gæðastillingar sem eru prófaðar við hverja breytingabeiðni (viðauki „Kóðastíll og gæðatól“): `TreatWarningsAsErrors`, `CodeAnalysisRuleSet` sem vísar í `global.ruleset`, `GenerateDocumentationFile`, og pakkarnir `StyleCop.Analyzers`, `StyleCop.CSharp.Async.Rules` og `Microsoft.CodeAnalysis.NetAnalyzers`.
-- Viðvaranir eru villur í þýðanda, kóðagreiningu og stílreglum (kaflar 6.4 og 10.1).
+- Viðvaranir eru villur í þýðanda, kóðagreiningu og stílreglum (kafli 10.1; Handbók um afhendingu hugbúnaðar, kafli 7.3).
 - Athugasemdir í kóða eru á ensku og útskýra *af hverju*, ekki aðeins *hvað* (kafli 10.4).
-- Kóðageymslur: ein kóðageymsla fyrir hverja sjálfstætt útgefna einingu, ekkert mono-repo, ein langlíf grein `main` sem er læst. Verksali vinnur í eigin afriti (fork) og skilar með breytingabeiðni (PR); öllum afritum er eytt við verklok (kaflar 4.1, 4.2 og 4.5).
+- Kóðageymslur: ein kóðageymsla fyrir hverja sjálfstætt útgefna einingu, ekkert mono-repo, ein langlíf grein `main` sem er læst. Verksali má þróa í eigin afriti (fork) en skilar með því að ýta kóðagrein í kóðageymslu verkkaupa og stofna breytingabeiðni (PR) þaðan; breytingabeiðnir úr fork komast ekki í gegnum ákvarðanahlið. Öllum afritum er eytt við verklok (kaflar 4.1 og 4.2; Handbók um afhendingu hugbúnaðar, kaflar 6.1 og 6.2).
 - **Æfing:** Klónaðu `dotnet-backend-reference` og keyrðu `dotnet build` og `dotnet test`. Láttu gervigreindarverkfærið útskýra `Directory.Build.props`, `global.ruleset` og `stylecop.json`, og staðfestu sjálfur hverja stillingu hér að ofan í skránum.
 
 ### Dagur 2: Lagskipting, möppuskipan og DI
@@ -127,11 +127,11 @@ Aðgangur að NuGet pakkasafni verkkaupa fæst hjá sérfræðingum eða verkefn
 - **Æfing:** Lestu `dotnet-nuget-reference`: hvernig pakkinn er byggður, prófaður og fær útgáfunúmer (sjá `pipeline-reference` og viðauka „Útgáfunúmer og merking“). Láttu svo verkfærið finna í `dotnet-backend-reference` hvar logging, mælingar og heilsuathuganir eru skráð í `Program.cs`, og bæta við virknisflaggi samkvæmt nafnareglunni.
 
 ### Dagur 10: Kóðagreinar, rýni, gámar, skjölun og gervigreind
-- Kóðagreinar `feature/*`, `hotfix/YYYY.MM.DD-LÝSING`, `qa/YYYY.MM.DD-rcNN`, `release/YYYY.MM.DD` (eða `-hotfixN`); **heiti PR er nákvæmlega það sama og heiti kóðagreinar**; útgáfur eru alltaf byggðar á `main` og `-rc` útgáfur fara aldrei í rekstur (kaflar 4.6 og 5.2).
+- Kóðagreinar `feature/<lýsing>` og `bug/<lýsing>` fyrir breytingar, `hotfix/YYYY.MM.DD-<lýsing>` eingöngu fyrir neyðarlagfæringar, og tómar útgáfubeiðnir `test/YYYY.MM.DD`, `qa/YYYY.MM.DD-rcNN` og `release/YYYY.MM.DD` (eða `-hotfixN`); **heiti PR er nákvæmlega það sama og heiti kóðagreinar**, í lágstöfum; útgáfur eru alltaf byggðar á `main` og `-rc` útgáfur fara aldrei í raunumhverfi (Handbók um afhendingu hugbúnaðar, kaflar 6.3 og 14).
 - Ef þú notar GitHub Actions í eigin fork fá verkflæðisskrár forskeytið `xternal-` (viðauki „Sjálfvirkir útgáfuferlar í Github“).
-- Hver PR fer í gegnum sjálfvirkt gæðamat og er hafnað ef eitthvert skref bregst (kaflar 5.1.1 og 6.2 til 6.4). Síðan kemur kóðarýni með yfirferðarskjali: athugasemdir flokkaðar sem Org-Policy, Security-Standard eða Best-Practice og metnar Critical, High, Medium eða Low. Critical stöðvar samþykkt; verksali fyllir út „Svar frá verksala“ og „Tímamat frá verksala“ fyrir hverja athugasemd og rökstyður skriflega ef hann er ósammála (kaflar 5.1.2 og 5.1.3; viðauki „Yfirferðarskjal kóðarýni“).
+- Hver PR fer í gegnum sjálfvirkt gæðamat og er hafnað ef eitthvert skref bregst (Handbók um afhendingu hugbúnaðar, kafli 7). Síðan kemur kóðarýni með yfirferðarskjali: athugasemdir flokkaðar sem Org-Policy, Security-Standard eða Best-Practice og metnar Critical, High, Medium eða Low. Critical stöðvar samþykkt; verksali svarar þeim athugasemdum sem hann er ósammála, með rökstuðningi í yfirferðarskjalinu, og lagfærir samþykktar athugasemdir (Handbók um afhendingu hugbúnaðar, kaflar 4, 9 og 11).
 - PR inniheldur aðeins breytingar sem tengjast verkinu (kafli 10.1.1).
-- Docker: `Dockerfile` í rót, engin þýðing og engar prófanir í Docker, keyrir ekki sem root, engin leyndarmál í einingu; einingar merktar með útgáfunúmeri og commit SHA, aldrei `latest` (kafli 18.3; viðauki „Sjálfvirkir útgáfuferlar í Github“).
+- Docker: `Dockerfile` í rót, engin þýðing og engar prófanir í Docker, keyrir ekki sem root, engin leyndarmál í einingu; einingar merktar með útgáfunúmeri og commit SHA, aldrei `latest` (kafli 18.3; viðauki „Sjálfvirkir útgáfuferlar í Github“; Handbók um afhendingu hugbúnaðar, kafli 14.6).
 - Kubernetes: innviðakóði í `.kube/` fyrir GitOps og Argo CD, stöðuleysi, stillingar úr keyrsluumhverfi, leyndarmál eru gefin kerfum þegar þau eru keyrð upp í umhverfum, engar beinar breytingar í cluster (kaflar 18.2, 18.4 og 18.5).
 - Skjölun: `README.md` í rót með tengli í `Docs/INDEX.md`; stutt ADR fyrir veigamiklar ákvarðanir; sequence-rit fyrir kjarnaflæði; skjölun, áætlun og ADR uppfærð í sömu PR og breytingin (kaflar 11.1.10.3 og 15).
 - Gervigreind: `.agent/` mappa (Agent OS v3.0) uppfærð jafnóðum; mannleg rýni á öllum gervigreindarkóða; upplýst um verkfæri og aðferð; verkhlutar og staða í GitHub Projects, stofnaðir og uppfærðir af verkfærunum (kaflar 11.1.3, 11.1.6, 11.1.8 og 11.1.11).
