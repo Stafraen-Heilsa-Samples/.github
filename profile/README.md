@@ -28,7 +28,7 @@ Lausnir í lausnabanka þessum sem og handbókum auk stefnuskjala er varpað fra
 
 Hvers kyns notkun á fyrrgreindum lausnum stafrænnar heilsu og handbókum, eins og þær koma fyrir við afhendingu til verksala, er á ábyrgð verksala sjálfs og stafrænnar heilsu að skaðlausu. 
 
-Hanbækur, tæknistefnur og lausnir í lausnabanka er eign stafrænnar heilsu og er frekari birting óheimil nema með samþykki forstöðumanns.
+Handbækur, tæknistefnur og lausnir í lausnabanka eru eign stafrænnar heilsu. Efnið er birt opinberlega til viðmiðunar og er endurbirting þess annars staðar óheimil nema með samþykki forstöðumanns.
 
 # Réttleiki og ábyrgðir
 Athugið að stafræn heilsa tekur enga ábyrgð á mögulegum villum sem kunna að vera í lausnum í lausnarbanka sínum og er ekki ætlast til að kóðinn þar sé notaður óbreyttur eða órýndur í lausnir verksala fyrir SH eða aðra aðila á þeirra vegum.
