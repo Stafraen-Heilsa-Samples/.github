@@ -30,11 +30,6 @@ Hvers kyns notkun á fyrrgreindum lausnum stafrænnar heilsu og handbókum, eins
 
 Hanbækur, tæknistefnur og lausnir í lausnabanka er eign stafrænnar heilsu og er frekari birting óheimil nema með samþykki forstöðumanns.
 
-
-# Fá aðgang
-Lausnabankinn er ekki opinn almenningi heldur er hann ætlaður þeim verksölum sem vinna fyrir hönd stafrænnar heilsu. 
-Hægt er að fá aðgang að bankanum með því að óska eftir aðgangi frá tækniteymi SH eða á sh@hrn.is. 
-
 # Réttleiki og ábyrgðir
 Athugið að stafræn heilsa tekur enga ábyrgð á mögulegum villum sem kunna að vera í lausnum í lausnarbanka sínum og er ekki ætlast til að kóðinn þar sé notaður óbreyttur eða órýndur í lausnir verksala fyrir SH eða aðra aðila á þeirra vegum.
 Verksali tekur fulla ábyrgð á þeim kóða og þeirri ákvörðun að nota kóða sem sýndur er í þessum lausnabanka í lausnir unnar fyrir SH.
